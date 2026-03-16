@@ -4,7 +4,7 @@ const formatCurrency = (currency: any) => {
   style: "currency",
   currency: "USD",
 }).format(currency);
-
+console.log(formattedCurrency , typeof formattedCurrency)
 return formattedCurrency;
 }
 

@@ -23,7 +23,7 @@ export const fetchPopularMovies = async () => {
  */
 export const fetchPopularTvSeries = async () => {
   const response = await tmdbApi.get(
-    "/discover/tv?include_adult=false&language=en-US&page=1&sort_by=vote_average.desc&vote_count.gte=200",
+    "/tv/top_rated?page=3",
     { headers: getHeaders() },
   );
   return response.data;

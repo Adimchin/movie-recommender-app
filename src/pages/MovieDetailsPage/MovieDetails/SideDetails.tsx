@@ -9,7 +9,7 @@ function SideDetails({ movie , keywords }: any) {
                 STATUS
               </span>
               <span className="tracking-wide font-semibold text-[17px]">
-                {movie?.status}
+                {movie ? movie?.status : 'Not available'}
               </span>
             </div>
             <div className="flex flex-col gap-1 text-white text-[14px]">
@@ -17,7 +17,7 @@ function SideDetails({ movie , keywords }: any) {
                 ORIGINAL LANGUAGE
               </span>
               <span className="tracking-wide font-semibold text-[17px]">
-                {languageMap[movie?.original_language]}
+                {movie ? languageMap[movie?.original_language] : 'Not available'}
               </span>
             </div>
             <div className="flex flex-col gap-1 text-white text-[14px]">
@@ -25,7 +25,7 @@ function SideDetails({ movie , keywords }: any) {
                 BUDGET
               </span>
               <span className="tracking-wide font-semibold text-[17px]">
-                {formatCurrency(movie?.budget) ? `${formatCurrency(movie?.revenue)}$` : 'Not available'}
+                {formatCurrency(movie?.budget) ? `${formatCurrency(movie?.revenue)}` : 'Not available'}
               </span>
             </div>
             <div className="flex flex-col gap-1 text-white text-[14px]">
@@ -33,7 +33,7 @@ function SideDetails({ movie , keywords }: any) {
                 REVENUE
               </span>
               <span className="tracking-wide font-semibold text-[17px]">
-                {formatCurrency(movie?.revenue) ? `${formatCurrency(movie?.revenue)}$` : 'Not available'}
+                {formatCurrency(movie?.revenue) ? `${formatCurrency(movie?.revenue)}` : 'Not available'}
               </span>
             </div>
             <div className="border-slate-800/30 border-[0.1px] mx-1"></div>

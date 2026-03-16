@@ -12,8 +12,8 @@ export function TvSeriesImgs({ OnAir_TvSeries }: TvSeriesImgsProp) {
   const handleMovieClick = useToPath();
   return (
     <>
-      {OnAir_TvSeries?.results.map((OnAir_TvSeriesItem, index) => {
-        if (index > 6) return;
+      {OnAir_TvSeries?.results.filter((OnAir_TvSeriesItem: any , index:number) => index < 6)
+        .map((OnAir_TvSeriesItem) => {
 
         return (
           <div

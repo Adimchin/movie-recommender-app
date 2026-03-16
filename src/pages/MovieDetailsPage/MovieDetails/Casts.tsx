@@ -3,7 +3,7 @@ function Casts({filteredCrew_castData}: any) {
     <div className="text-white text-2xl font-bold space-y-6 mt-15">
       <div className="">Casts</div>
       <div
-        className="overflow-x-scroll overflow-y-visible py-5 flex gap-20"
+        className="overflow-x-scroll overflow-y-visible py-5 flex gap-5"
         style={{
           scrollbarWidth: "none",
           msOverflowStyle: "none",
@@ -32,6 +32,7 @@ function Casts({filteredCrew_castData}: any) {
       </div>
     </div>
   );
+  
 }
 
 export default Casts;

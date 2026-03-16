@@ -10,7 +10,7 @@ function OverView({movie , crew_castData}: any) {
       </div>
       <div className="grid grid-cols-2 gap-6 lg:grid-cols-3">
         {/*loop crew*/}
-        {crew_castData?.crew.filter((crew: any , index: number) => index <= 15)
+        {crew_castData?.crew.filter((crew: any , index: number) => index <= 8)
           .map((crew: any) => {
           return (
             <div className="grow flex flex-col gap-1" key={crypto.randomUUID()}>
