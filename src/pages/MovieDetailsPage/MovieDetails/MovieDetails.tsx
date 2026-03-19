@@ -34,11 +34,9 @@ function MovieDetails({ movie }: MovieDetailsProp) {
     },
   );
 
-  console.log(filteredCrew_castData);
-
   return (
     <div className="mt-8 mx-5 md:flex md:flex-col md:items-center">
-      <div className="md:max-w-185 lg:max-w-300 lg:grid lg:grid-cols-[0.3fr_1fr] lg:gap-6">
+      <div className="md:max-w-185 lg:max-w-300  lg:grid lg:grid-cols-[0.3fr_1fr] lg:gap-6 lg:min-w-full">
         <div className="space-y-5 mb-10">
           <div className="flex flex-col sm:items-center">
             <div className="aspect-4/5 sm:w-[70%] md:w-[50%] lg:w-full">
@@ -55,7 +53,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
         keywords={keywords}
         />
         </div>
-        <div>
+        <div className="min-w-0 mr-5">
           {/*Overview */}
           <OverView 
           movie={movie}

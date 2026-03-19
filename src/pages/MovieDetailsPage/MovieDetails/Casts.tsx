@@ -12,7 +12,7 @@ function Casts({filteredCrew_castData}: any) {
         {/*loop casts*/}
         {filteredCrew_castData?.map((cast: any) => {
           // fix needed
-          return;
+          
           return (
             <div className="space-y-5">
               <div className="w-40 h-40">
