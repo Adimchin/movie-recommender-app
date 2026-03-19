@@ -95,4 +95,17 @@ export const fetchMovieCrew_CastData = async (movieId: number) => {
   return res.data;
 };
 
+/**
+ * Search movies by query
+ */
+export const searchMovies = async (query: string, pageNum: number = 1) => {
+  if (!query.trim()) return;
+
+  const response = await tmdbApi.get(
+    `/search/movie?query=${encodeURIComponent(query)}&include_adult=false&language=en-US&page=${pageNum}`,
+    { headers: getHeaders() }
+  );
+  return response.data;
+};
+
 // https://api.themoviedb.org/3/movie/{movie_id}/credits

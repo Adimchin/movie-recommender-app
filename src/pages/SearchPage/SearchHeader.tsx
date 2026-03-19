@@ -1,0 +1,30 @@
+import { Search } from "lucide-react";
+
+type SearchHeaderProps = {
+  query: string;
+};
+
+function SearchHeader({ query }: SearchHeaderProps) {
+  return (
+    <div className="bg-slate-950 text-white pt-25 pb-10">
+      <div className="mx-5 space-y-4 sm:mx-8">
+        <div className="flex gap-3 items-center text-blue-500/90">
+          <Search size={18} className="mt-1" />
+          <span className="text-[15px] font-semibold tracking-wide">
+            SEARCH RESULTS
+          </span>
+        </div>
+        <div className="font-bold text-4xl text-transparent bg-clip-text bg-linear-to-r from-30% from-blue-500/90 to-70% to-cyan-500 sm:text-5xl">
+          {query || "Search Movies"}
+        </div>
+        <p className="text-[16px] text-gray-400 max-w-2xl">
+          {query
+            ? `Showing results for "${query}"`
+            : "Enter a search query to find movies"}
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export default SearchHeader;

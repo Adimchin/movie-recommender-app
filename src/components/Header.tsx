@@ -4,12 +4,17 @@ import {
   User,
   TextAlignJustify,
   ChevronDown,
+  X,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
-import { Link } from "react-router";
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
 
 function Header() {
   const headerRef = useRef<HTMLDivElement>(null);
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchInput, setSearchInput] = useState("");
+  const navigate = useNavigate();
+  const searchInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     if (headerRef.current) {
@@ -27,6 +32,22 @@ function Header() {
       });
     }
   }, []);
+
+  // Focus search input when it appears
+  useEffect(() => {
+    if (showSearch && searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, [showSearch]);
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (searchInput.trim()) {
+      navigate(`/search?q=${encodeURIComponent(searchInput)}`);
+      setShowSearch(false);
+      setSearchInput("");
+    }
+  };
 
   return (
     <header
@@ -50,11 +71,43 @@ function Header() {
         </Link>
         <div className="hover:text-white cursor-pointer">More</div>
       </div>
-      <div className="flex gap-5">
+      <div className="flex gap-5 items-center">
+        {/* Search Bar */}
+        {showSearch && (
+          <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+            <input
+              ref={searchInputRef}
+              type="text"
+              placeholder="Search movies..."
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className="bg-white/10 text-white placeholder-gray-400 px-3 py-1 rounded text-sm focus:outline-none focus:bg-white/20"
+            />
+            <button type="submit" className="text-blue-400 hover:text-blue-300">
+              <Search size={18} />
+            </button>
+          </form>
+        )}
+
+        {/* Search Toggle */}
         <Search
           size={21}
           className="text-white cursor-pointer hover:text-white/70"
+          onClick={() => setShowSearch(!showSearch)}
         />
+
+        {/* Close Search Button */}
+        {showSearch && (
+          <X
+            size={21}
+            className="text-white cursor-pointer hover:text-white/70"
+            onClick={() => {
+              setShowSearch(false);
+              setSearchInput("");
+            }}
+          />
+        )}
+
         <Bell
           size={21}
           className="text-white cursor-pointer hover:text-white/70"
