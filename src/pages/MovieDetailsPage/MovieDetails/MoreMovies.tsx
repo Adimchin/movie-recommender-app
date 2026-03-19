@@ -1,5 +1,7 @@
 import { MoveRight } from "lucide-react";
-function MoreMovies() {
+
+function MoreMovies({moreMovies}: any) {
+  console.log(moreMovies && moreMovies[1])
   return (
     <div
       className="overflow-scroll"
@@ -10,9 +12,18 @@ function MoreMovies() {
     >
       {/*loop movies*/}
       <div className="flex gap-3">
-        <div className="w-45 h-60 shrink-0 group relative sm:w-55 sm:h-70 md:w-65 md:h-80">
+        {moreMovies?.filter((movie: any , index: number) => {
+          if(index > 7) return;
+          return true;
+        })
+          .map((movie: any) => {
+          return(
+            <div 
+            className="w-45 h-60 shrink-0 group relative sm:w-55 sm:h-70 md:w-65 md:h-80"
+            key={crypto.randomUUID()}
+            >
           <img
-            src="https://image.tmdb.org/t/p/w500//buPFnHZ3xQy6vZEHxbHgL1Pc6CR.jpg"
+            src={`https://image.tmdb.org/t/p/w500//${movie.poster_path}.jpg`}
             alt=""
             className="rounded  w-full h-full object-cover"
           />
@@ -25,6 +36,8 @@ function MoreMovies() {
             </div>
           </div>
         </div>
+          )
+        })}
       </div>
     </div>
   );

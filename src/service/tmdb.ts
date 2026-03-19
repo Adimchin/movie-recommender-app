@@ -10,9 +10,9 @@ const getHeaders = () => ({
 /**
  * Fetch popular movies
  */
-export const fetchPopularMovies = async () => {
+export const fetchPopularMovies = async (pageNum: number) => {
   const response = await tmdbApi.get(
-    "/discover/movie?include_adult=false&include_video=true&language=en-US&page=1&sort_by=popularity.desc",
+    `/discover/movie?include_adult=false&include_video=true&language=en-US&page=${pageNum}&sort_by=popularity.desc`,
     { headers: getHeaders() },
   );
   return response.data;
@@ -94,3 +94,5 @@ export const fetchMovieCrew_CastData = async (movieId: number) => {
 
   return res.data;
 };
+
+// https://api.themoviedb.org/3/movie/{movie_id}/credits

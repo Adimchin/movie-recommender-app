@@ -18,7 +18,7 @@ function App() {
     const fetchData = async () => {
       try {
         const [popular, onAir, action] = await Promise.all([
-          fetchPopularMovies(),
+          fetchPopularMovies(1),
           fetchPopularTvSeries(),
           fetchActionMovies(),
         ]);

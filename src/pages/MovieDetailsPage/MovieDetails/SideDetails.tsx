@@ -45,7 +45,11 @@ function SideDetails({ movie , keywords }: any) {
               </div>
               <div className="flex gap-3 flex-wrap">
                 {/*loop keywords*/}
-                {keywords?.keywords.map((keyword: any) => {
+                {keywords?.keywords.filter((keyword: any , index:number) => {
+                  if (index >= 5) return;
+                  return true;
+                })
+                  .map((keyword: any) => {
                   return (
                     <span
                       className="tracking-wide font-semibold text-sm text-slate-400 bg-slate-800/70 border-slate-800/30 border-[0.1px] px-3 py-1 rounded-full shrink-0"
