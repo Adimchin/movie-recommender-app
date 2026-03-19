@@ -1,16 +1,11 @@
 import { MoveRight } from "lucide-react";
 import { useToPath } from "../../custom-hooks/navigations";
-
-type SearchMovieGridProps = {
-  movies: any[];
-};
-
-function SearchMovieGrid({ movies }: SearchMovieGridProps) {
+/**
+ * Strictly presentational component - renders movie grid
+ * No conditional rendering, no state, pure UI only
+ */
+function SearchMovieGrid({movies}: any) {
   const handleMovieClick = useToPath();
-
-  if (!movies || movies.length === 0) {
-    return null;
-  }
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

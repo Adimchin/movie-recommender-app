@@ -12,8 +12,8 @@ function HeroSection({movie}: HeroSectionProp) {
       }}
       className="h-screen bg-no-repeat bg-cover bg-center"
     >
-      <div className="pb-10 bg-linear-to-b from-transparent via-slate-950/30 to-slate-950 h-full flex items-end">
-        <div className="pl-8 space-y-7">
+      <div className="bg-linear-to-b from-transparent via-slate-950/30 to-slate-950 h-full flex items-end">
+        <div className="pl-8 space-y-7 mt-5">
           <div className="flex gap-5 text-sm">
             <button className="text-blue-700 font-semibold bg-blue-900/50 border border-blue-700/60 rounded px-4 py-1">
               {movie?.genres.map((genre: any , index:number) => {
@@ -32,7 +32,7 @@ function HeroSection({movie}: HeroSectionProp) {
             </button>
           </div>
           <div className="space-y-5">
-            <div className="text-white font-bold text-5xl tracking-tight sm:text-7xl md:text-8xl">
+            <div className="text-white font-bold text-5xl tracking-tight line-clamp-2 sm:text-7xl md:text-6xl">
               {movie?.title}
             </div>
             <div className="space-x-4 font-semibold text-white/60">

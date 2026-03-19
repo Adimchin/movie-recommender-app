@@ -1,10 +1,11 @@
 import { Search } from "lucide-react";
 
-type SearchHeaderProps = {
-  query: string;
-};
+type SearchHeaderProp = {
+  searchQuery: string
+}
 
-function SearchHeader({ query }: SearchHeaderProps) {
+function SearchHeader({searchQuery}: SearchHeaderProp) {
+
   return (
     <div className="bg-slate-950 text-white pt-25 pb-10">
       <div className="mx-5 space-y-4 sm:mx-8">
@@ -15,12 +16,12 @@ function SearchHeader({ query }: SearchHeaderProps) {
           </span>
         </div>
         <div className="font-bold text-4xl text-transparent bg-clip-text bg-linear-to-r from-30% from-blue-500/90 to-70% to-cyan-500 sm:text-5xl">
-          {query || "Search Movies"}
+          {searchQuery || "Search Movies"}
         </div>
         <p className="text-[16px] text-gray-400 max-w-2xl">
-          {query
-            ? `Showing results for "${query}"`
-            : "Enter a search query to find movies"}
+          {searchQuery
+            ? `Showing results for "${searchQuery}"`
+            : "Enter a search searchQuery to find movies"}
         </p>
       </div>
     </div>

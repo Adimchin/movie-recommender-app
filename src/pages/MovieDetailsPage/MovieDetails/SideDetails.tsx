@@ -25,7 +25,7 @@ function SideDetails({ movie , keywords }: any) {
                 BUDGET
               </span>
               <span className="tracking-wide font-semibold text-[17px]">
-                {formatCurrency(movie?.budget) ? `${formatCurrency(movie?.revenue)}` : 'Not available'}
+                {formatCurrency(movie?.budget) ? `${formatCurrency(movie?. budget)}` : 'Not available'}
               </span>
             </div>
             <div className="flex flex-col gap-1 text-white text-[14px]">

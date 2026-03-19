@@ -56,7 +56,7 @@ function App() {
       <Route path="/action-movies" element={<ActionMovies actionMovies={actionMovies} />} />
       <Route path="/movie-details" element={<MovieDetailsPage />} />
       <Route path="/see-more" element={<SeeMorePage />} />
-      <Route path="/search" element={<SearchPage />} />
+      <Route path="/search" element={<SearchPage movies={actionMovies}/>} />
 
     </Routes>
   );

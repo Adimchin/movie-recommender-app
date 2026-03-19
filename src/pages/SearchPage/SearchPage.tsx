@@ -1,12 +1,12 @@
-import { useSearchParams } from "react-router";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 import SearchHeader from "./SearchHeader";
 import SearchResults from "./SearchResults";
+import { useSearchParams } from "react-router";
 
 function SearchPage() {
   const [searchParams] = useSearchParams();
-  const query = searchParams.get("q") || "";
+  const searchQuery = searchParams.get("search") || "";
 
   return (
     <div className="bg-slate-950 min-h-screen flex flex-col">
@@ -14,10 +14,10 @@ function SearchPage() {
       <Header />
 
       {/* Search Header Section */}
-      <SearchHeader query={query} />
+      <SearchHeader searchQuery={searchQuery}/>
 
       {/* Search Results */}
-      <SearchResults query={query} />
+      <SearchResults  searchQuery={searchQuery}/>
 
       {/* Footer */}
       <Footer />
