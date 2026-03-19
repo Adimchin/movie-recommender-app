@@ -1,7 +1,9 @@
 import { MoveRight } from "lucide-react";
+import { useToPath } from "../../../custom-hooks/navigations";
+
 
 function MoreMovies({moreMovies}: any) {
-  console.log(moreMovies && moreMovies[1])
+
   return (
     <div
       className="overflow-scroll"
@@ -21,6 +23,7 @@ function MoreMovies({moreMovies}: any) {
             <div 
             className="w-45 h-60 shrink-0 group relative sm:w-55 sm:h-70 md:w-65 md:h-80"
             key={crypto.randomUUID()}
+            onClick={() => {window.location.href = `/movie-details?movieId=${movie.id}`}}
             >
           <img
             src={`https://image.tmdb.org/t/p/w500//${movie.poster_path}.jpg`}

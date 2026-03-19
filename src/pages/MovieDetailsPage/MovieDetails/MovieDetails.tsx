@@ -60,7 +60,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
               <div className="grow">More Movies</div>
               <div className="text-white/50 cursor-pointer flex gap-1 items-center relative z-1 transition-all duration-300 ease-in-out opacity-0 -translate-x-10 group-hover/see-more:opacity-100 group-hover/see-more:translate-0">
                 <Link
-                  to={"/see-more?category=tv-series"}
+                  to={"/see-more?category=popular"}
                   className="flex gap-1"
                 >
                   <div className="text-sm font-semibold">SEE MORE</div>
