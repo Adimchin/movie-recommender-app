@@ -1,5 +1,5 @@
-import languageMap from "../utils/languageMap";
-import formatCurrency from "../utils/formatCurrency";
+import languageMap from "../../../utils/languageMap";
+import formatCurrency from "../../../utils/formatCurrency";
 
 function SideDetails({ movie , keywords }: any) {
   return (

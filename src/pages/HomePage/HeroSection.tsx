@@ -10,17 +10,14 @@ function HeroSecion({ popular_TvSeries }: HeroSectionProp) {
   return (
     heroSectionDetails && (
       <section
-        className={`space-y-3 bg-cover bg-center bg-no-repeat`}
+        className={`space-y-3 bg-cover h-screen bg-center bg-no-repeat`}
         style={{
           backgroundImage: `url(https://image.tmdb.org/t/p/original/${heroSectionDetails.backdrop_path})`,
         }}
       >
-        <div className="bg-gray-900/60 p-7 pb-13 pt-18 inset-0 bg-linear-to-t from-slate-950 via-slate-950/60 to-transparent">
+        <div className="bg-gray-900/60 p-7 h-full pb-10 pt-18 inset-0 bg-linear-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col justify-end">
           <div className="text-white font-bold text-5xl mt-12 sm:text-7xl">
             {heroSectionDetails.title}
-          </div>
-          <div className="text-white/80 text-3xl mt-9 font-light sm:text-5xl">
-            ODYSSEY
           </div>
           <div className="font-semibold mt-6 text-white/80 flex items-center gap-3.5 text-sm ">
             <div className="text-green-400">98% Match</div>

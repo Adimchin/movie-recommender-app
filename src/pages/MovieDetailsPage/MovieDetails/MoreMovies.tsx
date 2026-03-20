@@ -1,8 +1,15 @@
 import { MoveRight } from "lucide-react";
-import { useToPath } from "../../../custom-hooks/navigations";
+import { useEffect, useRef } from "react";
 
+function MoreMovies({moreMovies , setSliderRef}: any) {
+  const sliderRef = useRef<HTMLDivElement | null>(null);
 
-function MoreMovies({moreMovies}: any) {
+  useEffect(() => {
+    if(!sliderRef.current) return;
+    const sliderElem = sliderRef.current;
+    setSliderRef(sliderElem);
+    console.log(sliderElem);
+  } , [setSliderRef])
 
   return (
     <div
@@ -11,6 +18,7 @@ function MoreMovies({moreMovies}: any) {
         scrollbarWidth: "none",
         msOverflowStyle: "none",
       }}
+      ref={sliderRef}
     >
       {/*loop movies*/}
       <div className="flex gap-3">
