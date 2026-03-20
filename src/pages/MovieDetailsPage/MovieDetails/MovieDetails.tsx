@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ArrowRight} from "lucide-react";
 import { fetchKeywords } from "../../../service/tmdb";
 import { fetchMovieCrew_CastData } from "../../../service/tmdb";
 import { fetchPopularMovies } from "../../../service/tmdb";
@@ -8,7 +8,6 @@ import SideDetails from "./SideDetails";
 import OverView from "./Overview";
 import Casts from "./Casts";
 import MoreMovies from "./MoreMovies";
-import { handleLeftButtonClick } from "../../../utils/sliderControl";
 
 type MovieDetailsProp = {
   movie: any;
@@ -18,8 +17,6 @@ function MovieDetails({ movie }: MovieDetailsProp) {
   const [keywords, setKeywords] = useState<any>(null);
   const [crew_castData, setCrew_castData] = useState<any>(null);
   const [moreMovies, setMoreMovies] = useState<any>([]);
-  //refactor slider
-  const [sliderRef , setSliderRef] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!movie) return;
@@ -69,22 +66,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
               </div>
             </div>
             {/**More Movies */}
-            <MoreMovies moreMovies={moreMovies} setSliderRef={setSliderRef}/>
-            <div className={`absolute flex -right-6 top-10 bottom-0 items-center`}>
-              <button
-                className={`bg-black/70 text-white p-5 rounded-full focus:outline-none hover:bg-black/90`}
-              >
-                <ChevronRight size={22} />
-              </button>
-            </div>
-            <div className={`absolute flex top-0 bottom-0 -left-6 items-center `}>
-              <button
-                className={`bg-black/70 text-white p-5 rounded-full focus:outline-none hover:bg-black/90`}
-                onClick={() => {handleLeftButtonClick(sliderRef)}}
-              >
-                <ChevronLeft size={22} />
-              </button>
-            </div>
+            <MoreMovies moreMovies={moreMovies}/>
           </div>
         </div>
       </div>
