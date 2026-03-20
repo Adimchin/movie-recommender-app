@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { MoveRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
@@ -9,16 +10,19 @@ function MoviesCarousel({movies}: any){
       perView: 3,
       spacing: 15,
     },
-    drag: true,
-    loop: true
   });
+
+  //always update keen slider when slides exist
+  useEffect(() => {
+  slider.current?.update();
+}, [movies , slider]);
 
   
   return (
-    movies && (<div className="relative group/slide-btn">
+   <div className="relative group/slide-btn">
       {/*loop movies*/}
       <div 
-      className="keen-slider md:overflow-scroll" 
+      className="keen-slider" 
       ref={sliderRef}>
         {movies
           ?.filter((movie: any, index: number) => {
@@ -57,14 +61,9 @@ function MoviesCarousel({movies}: any){
         <button
           className={`hidden bg-black/70 text-white p-5 rounded-full group-hover/slide-btn:block focus:outline-none hover:bg-black/90`}
           onClick={() => {
-            if (slider.current && typeof slider.current.next === 'function') {
-              try {
-                slider.current.next();
-              } catch (e) {
-                console.error('Slider navigation error:', e);
-              }
-            }
-          }}
+  if (!slider.current || !slider.current.track?.details) return;
+  slider.current.next();
+}}
         >
           <ChevronRight size={22} />
         </button>
@@ -73,21 +72,16 @@ function MoviesCarousel({movies}: any){
         <button
           className={`hidden bg-black/70 text-white p-5 rounded-full focus:outline-none hover:bg-black/90 group-hover/slide-btn:block`}
           onClick={() => {
-            if (slider.current && typeof slider.current.prev === 'function') {
-              try {
-                slider.current.prev();
-              } catch (e) {
-                console.error('Slider navigation error:', e);
-              }
-            }
-          }}
+            if (!slider.current) return;
+            slider.current.prev();
+        }
+      }
         >
           <ChevronLeft size={22} />
         </button>
       </div>
     </div>
     )
-  );
   
 }
 

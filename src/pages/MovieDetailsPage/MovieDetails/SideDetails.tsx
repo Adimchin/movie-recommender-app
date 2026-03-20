@@ -43,7 +43,13 @@ function SideDetails({ movie , keywords }: any) {
                   KEYWORDS
                 </span>
               </div>
-              <div className="flex gap-3 flex-wrap">
+              <div 
+              className="flex gap-3 flex-wrap overflow-auto pb-3"
+              style={{
+                scrollbarWidth: 'thin',
+                scrollbarColor: 'rgb(30 41 59 / 0.7) transparent'
+              }}
+              >
                 {/*loop keywords*/}
                 {keywords?.keywords.filter((keyword: any , index:number) => {
                   if (index >= 5) return;
