@@ -1,5 +1,4 @@
-import { ChevronRight, ChevronLeft, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import ActionMoviesImgs from "./ActionMoviesImg";
 
@@ -8,19 +7,7 @@ type ActionMoviesProp = {
 };
 
 function ActionMovies({ actionMovies }: ActionMoviesProp) {
-  const [currentMargin, setCurrentMargin] = useState<number>(0);
-
-  const handleLeftScroll = () => {
-    if (currentMargin < 100) {
-      setCurrentMargin((prev) => prev + 50);
-    }
-  };
-
-  const handleRightScroll = () => {
-    if (currentMargin > 0) {
-      setCurrentMargin((prev) => prev - 50);
-    }
-  };
+ 
 
   return (
     <section className="mt-8 p-5 md:pl-13 relative group/slide-arrows group/see-more">
@@ -35,43 +22,10 @@ function ActionMovies({ actionMovies }: ActionMoviesProp) {
           </Link>
         </div>
       </div>
-
-      <div
-        className={`overflow-x-scroll overflow-y-visible py-5 flex gap-20`}
-        style={{
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-        }}
-      >
         {/*Popular Movies Imgs*/}
         <ActionMoviesImgs
           actionMovies={actionMovies}
-          currentMargin={currentMargin}
         />
-
-        <div className="hidden md:block">
-          <div
-            className={`absolute top-8 bottom-0 right-9 hidden items-center ${currentMargin < 100 && "group-hover/slide-arrows:flex"}`}
-          >
-            <button
-              className={`bg-black/55 text-white p-5 rounded-full focus:outline-none hover:bg-black/70`}
-              onClick={handleLeftScroll}
-            >
-              <ChevronRight size={22} />
-            </button>
-          </div>
-          <div
-            className={`absolute top-8 bottom-0 left-15 hidden items-center ${currentMargin > 0 && "group-hover/slide-arrows:flex"}`}
-          >
-            <button
-              className={`bg-black/55 text-white p-5 rounded-full focus:outline-none hover:bg-black/70`}
-              onClick={handleRightScroll}
-            >
-              <ChevronLeft size={22} />
-            </button>
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
