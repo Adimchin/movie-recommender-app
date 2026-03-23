@@ -1,6 +1,7 @@
 import { MoveRight } from "lucide-react";
 import { useEffect, useState } from "react";
 import { fetchMoviesByCategory } from "../../service/tmdb";
+import { useToPath } from "../../custom-hooks/navigations";
 
 type SeeMoreMoviesProp = {
   category: string | null;
@@ -10,6 +11,7 @@ type SeeMoreMoviesProp = {
 
 function SeeMoreMovies({ category, catergoryObj }: SeeMoreMoviesProp) {
   const [seeMoreMovies, setSeeMoreMovies] = useState<any>(null);
+  const handleNavigation = useToPath();
 
   useEffect(() => {
     const fetchCategoryMovies = async () => {
@@ -29,6 +31,9 @@ function SeeMoreMovies({ category, catergoryObj }: SeeMoreMoviesProp) {
       <div 
       className="aspect-2/3 relative group/see-more cursor-pointer"
       key={crypto.randomUUID()}
+      onClick={() => {
+        handleNavigation(seeMoreMovie.id);
+      }}
       >
         <img
           src={`https://image.tmdb.org/t/p/w500/${seeMoreMovie.poster_path}`}

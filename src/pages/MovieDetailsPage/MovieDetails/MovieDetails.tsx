@@ -49,7 +49,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
           {/**side details */}
           <SideDetails movie={movie} keywords={keywords} />
         </div>
-        <div className="min-w-0 mr-5">
+        <div className="min-w-0">
           {/*Overview */}
           <OverView movie={movie} crew_castData={crew_castData} />
           {/**Casts */}
