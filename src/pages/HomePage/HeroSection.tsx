@@ -1,4 +1,5 @@
 import { Info, Play } from "lucide-react";
+import { Link } from "react-router";
 
 type HeroSectionProp = {
   popular_TvSeries: any;
@@ -35,10 +36,12 @@ function HeroSecion({ popular_TvSeries }: HeroSectionProp) {
               <Play size={17} strokeWidth={2} />
               <span className="font-semibold">Play</span>
             </button>
-            <button className="bg-gray-800 text-white font-semibold px-6 py-2 rounded flex items-center gap-2 cursor-pointer hover:bg-gray-700">
-              <Info size={18} strokeWidth={2} />
-              <span>More Info</span>
-            </button>
+            <Link to={`/movie-details?movieId=${heroSectionDetails.id}`}>
+              <button className="bg-gray-800 text-white font-semibold px-6 py-2 rounded flex items-center gap-2 cursor-pointer hover:bg-gray-700">
+                <Info size={18} strokeWidth={2} />
+                <span>More Info</span>
+              </button>
+            </Link>
           </div>
         </div>
       </section>
