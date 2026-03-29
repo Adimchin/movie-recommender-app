@@ -9,6 +9,7 @@ import ActionMovies from "./pages/HomePage/Movies/ActionMovies/ActionMovies";
 import MovieDetailsPage from "./pages/MovieDetailsPage/MovieDetailsPage";
 import SeeMorePage from "./pages/SeeMorePage/SeeMorePage";
 import SearchPage from "./pages/SearchPage/SearchPage";
+import SignUpLoginPage from "./pages/SignUpLoginPage/SignUpLoginPage";
 
 function App() {
   const [popular_TvSeries, setPopular_TvSeries] = useState<any>(null);
@@ -56,7 +57,8 @@ function App() {
       <Route path="/action-movies" element={<ActionMovies actionMovies={actionMovies} />} />
       <Route path="/movie-details" element={<MovieDetailsPage />} />
       <Route path="/see-more" element={<SeeMorePage />} />
-      <Route path="/search" element={<SearchPage movies={actionMovies}/>} />
+      <Route path="/search" element={<SearchPage />} />
+      <Route path="/signup-login" element={<SignUpLoginPage />} />
 
     </Routes>
   );

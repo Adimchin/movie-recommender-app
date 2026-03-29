@@ -77,6 +77,20 @@ function Header() {
         <div className="hover:text-white cursor-pointer">More</div>
       </div>
       <div className="flex gap-5 items-center">
+        {/* Auth Buttons - Login and Sign Up */}
+        <div className="hidden sm:flex gap-3 items-center font-semibold text-[14px]">
+          <Link to={"/signup-login"}>
+            <button className="px-4 py-2 text-gray-300 hover:text-white transition-colors">
+              Login
+            </button>
+          </Link>
+          <Link to={"/signup-login"}>
+            <button className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
+              Sign Up
+            </button>
+          </Link>
+        </div>
+
         {/* Search Bar */}
         {showSearch && (
           <form className="flex items-center gap-2" onSubmit={handleSearchSubmit}>
