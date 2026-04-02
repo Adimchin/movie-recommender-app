@@ -14,6 +14,11 @@ function SignUpLoginPage() {
     email: "",
     password: "",
   });
+   const [signInState, setSignInState] = useState({
+    loading: false,
+    email: "",
+    password: "",
+  });
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center overflow-hidden">
@@ -48,8 +53,8 @@ function SignUpLoginPage() {
                 showPassword={showPassword}
                 setShowPassword={setShowPassword}
                 setIsLogin={setIsLogin}
-                signUpState={signUpState}
-                setSignUpState={setSignUpState}
+                signUpState={signInState}
+                setSignUpState={setSignInState}
               />
             )}
           </div>
@@ -62,6 +67,8 @@ function SignUpLoginPage() {
               showPassword={showPassword}
               setShowPassword={setShowPassword}
               setIsLogin={setIsLogin}
+              signInState={signInState}
+              setSignInState={setSignInState}
             />
             {/* Sign Up Form */}
             <SignUpLarge

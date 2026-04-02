@@ -13,7 +13,14 @@ type AuthContext = {
     success: boolean;
     errorMessage?: undefined;
 }>
-
+  signIn: (email: string, password: string) => Promise<{
+    success: boolean;
+    errorMessage: string;
+    data?: undefined;
+} | {
+    success: boolean;
+    errorMessage?: undefined;
+}>
 }
 
 type AuthContextProp = {
@@ -49,8 +56,20 @@ export function AuthContext({ children }: AuthContextProp) {
      return {success: true , data}
   };
 
+  //sign in
+  const signIn = async (email: string, password: string) => {
+    const { error, data } = await superbase.auth.signInWithPassword({
+      email,
+      password,
+    });
+    if(error){
+       return {success: false , errorMessage: error?.message}
+    }
+     return {success: true , data}
+  };
+
   return (
-    <authContext.Provider value={{ session, sessionLoading, signUp }}>
+    <authContext.Provider value={{ session, sessionLoading, signUp, signIn }}>
       {children}
     </authContext.Provider>
   );

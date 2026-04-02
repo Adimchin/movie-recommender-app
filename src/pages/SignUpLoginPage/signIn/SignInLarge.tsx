@@ -1,17 +1,73 @@
 import { Eye, EyeOff } from "lucide-react";
 import { UserAuth } from "../../../context/AuthContext";
+import { useNavigate } from "react-router";
 
 type SignInLargeProp = {
   showPassword: boolean;
   setShowPassword: React.Dispatch<React.SetStateAction<boolean>>;
   setIsLogin: React.Dispatch<React.SetStateAction<boolean>>;
+  signInState: {
+    loading: boolean;
+    email: string;
+    password: string;
+}
+  setSignInState: React.Dispatch<React.SetStateAction<{
+    loading: boolean;
+    email: string;
+    password: string;
+}>>
 };
 
 export function SignInLarge({
   showPassword,
   setShowPassword,
   setIsLogin,
+  signInState,
+  setSignInState
 }: SignInLargeProp) {
+  const { signIn } = UserAuth();
+  const navigate = useNavigate();
+  const handleSubmit = async () => {
+    try {
+      setSignInState({
+        ...signInState,
+        loading: true,
+      });
+      const result = await signIn(signInState.email, signInState.password);
+      if (result.success) {
+        setSignInState({
+          ...signInState,
+          loading: false,
+        });
+        navigate('/');
+        alert("Sign In successful");
+        return;
+      }
+      setSignInState({
+        ...signInState,
+        loading: false,
+      });
+      alert(result.errorMessage);
+    } catch (e) {
+      console.error(e);
+    } finally{
+      setSignInState({
+        ...signInState,
+        loading: false,
+        password: "",
+        email: "",
+      });
+    }
+  };
+
+  const handleInputChange = (e: any) => {
+    e.preventDefault();
+    setSignInState({
+      ...signInState,
+      [e.target.name]: e.target.value,
+    });
+  };
+
   return (
     <div className="p-8 sm:p-10">
       <div className="text-center mb-8">
@@ -34,6 +90,9 @@ export function SignInLarge({
           </label>
           <input
             id="login-email"
+            name="email"
+            value={signInState.email}
+            onChange={handleInputChange}
             type="email"
             placeholder="Enter your email"
             className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-red-500 focus:bg-white/20 transition-all duration-200"
@@ -51,6 +110,9 @@ export function SignInLarge({
           <div className="relative">
             <input
               id="login-password"
+              name="password"
+              onChange={handleInputChange}
+              value={signInState.password}
               type={showPassword ? "text" : "password"}
               placeholder="Enter your password"
               className="w-full px-4 py-3 pr-12 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:border-red-500 focus:bg-white/20 transition-all duration-200"
@@ -80,8 +142,11 @@ export function SignInLarge({
         </div>
 
         {/* Login Button */}
-        <button className="w-full py-3 mt-6 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold rounded-lg transition-all duration-200 transform hover:scale-105">
-          Sign In
+        <button 
+        className="w-full py-3 mt-6 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-700 hover:to-red-800 text-white font-bold rounded-lg transition-all duration-200 transform hover:scale-105"
+        onClick={handleSubmit}
+        >
+          {signInState.loading ? 'Loading...' : 'Sign In'}
         </button>
 
         {/* Divider */}
@@ -97,7 +162,6 @@ export function SignInLarge({
           <button
             onClick={() => {
               setIsLogin(false);
-              console.log(setIsLogin);
             }}
             className="text-red-500 hover:text-red-400 font-bold transition-colors"
           >
