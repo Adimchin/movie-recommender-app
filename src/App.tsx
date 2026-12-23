@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Routes } from "react-router";
 import { Route } from "react-router";
 import {
@@ -21,15 +21,18 @@ function App() {
   const [actionMovies, setActionMovies] = useState<any>([]);
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const fetchData = async () => {
       setLoading(true);
       try {
         const [popular, onAir, action] = await Promise.all([
           fetchPopularMovies(1),
+          
           fetchPopularTvSeries(),
           fetchActionMovies(),
         ]);
+
+
         setLoading(false);
         setPopular_TvSeries(popular);
         setOnairTvSeries(onAir);
