@@ -1,18 +1,16 @@
 import MoviesCarousel from "../../../../components/MoviesCarousel";
+import type { PagedResponse, TvSeries } from "../../../../service/tmdb";
 
 type TvSeriesImgsProp = {
-  OnAir_TvSeries: any;
+  topRatedTvSeries: PagedResponse<TvSeries> | null;
 };
 
-export function TvSeriesImgs({ OnAir_TvSeries }: TvSeriesImgsProp) {
-
-
-  const OnAirFiltered =  OnAir_TvSeries?.results.filter((OnAir_TvSeriesItem: any , index:number) => index < 6)
-
-return (
-   <MoviesCarousel movies={OnAirFiltered}/>
+export function TvSeriesImgs({ topRatedTvSeries }: TvSeriesImgsProp) {
+  const topRatedFiltered = topRatedTvSeries?.results.filter(
+    (_series, index) => index < 6,
   );
+
+  return <MoviesCarousel movies={topRatedFiltered} />;
 }
 
 export default TvSeriesImgs;
-

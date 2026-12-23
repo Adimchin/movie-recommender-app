@@ -1,12 +1,15 @@
 import { ArrowRight } from "lucide-react";
+import { CarouselSkeleton } from "../../../../components/Skeletons";
 import { Link } from "react-router";
 import ActionMoviesImgs from "./ActionMoviesImg";
+import type { Movie } from "../../../../service/tmdb";
 
 type ActionMoviesProp = {
-  actionMovies: [];
+  actionMovies: Movie[];
+  isLoading?: boolean;
 };
 
-function ActionMovies({ actionMovies }: ActionMoviesProp) {
+function ActionMovies({ actionMovies, isLoading }: ActionMoviesProp) {
  
 
   return (
@@ -23,9 +26,9 @@ function ActionMovies({ actionMovies }: ActionMoviesProp) {
         </div>
       </div>
         {/*Popular Movies Imgs*/}
-        <ActionMoviesImgs
+        {isLoading ? <CarouselSkeleton /> : <ActionMoviesImgs
           actionMovies={actionMovies}
-        />
+        />}
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import { UserRound } from "lucide-react";
+import { tmdbImageUrl, type Credits } from "../../../service/tmdb";
 
-function Casts({ crew_castData }: any) {
+function Casts({ crew_castData }: { crew_castData: Credits | null }) {
   
   return (
     <div className="text-white text-2xl font-bold space-y-6 mt-15">
@@ -14,17 +15,14 @@ function Casts({ crew_castData }: any) {
       >
         {/*loop casts*/}
         {crew_castData?.cast
-          .filter((cast: any, index: number) => {
-            if (index >= 8 && index <= 9) return;
-            return true;
-          })
-          .map((cast: any) => {
+          .filter((_cast, index) => index < 8 || index > 9)
+          .map((cast) => {
             return (
-              <div className="space-y-5" key={crypto.randomUUID()}>
+              <div className="space-y-5" key={cast.id}>
                 <div className="w-35 h-35 flex items-center justify-center sm:w-40 sm:h-40">
                   {cast.profile_path ? (
                     <img
-                      src={`https://image.tmdb.org/t/p/w185//${cast.profile_path}.jpg`}
+                      src={tmdbImageUrl(cast.profile_path, "w185")}
                       alt="cast"
                       className="w-full h-full object-cover object-center rounded-full border-slate-400/40 flex items-center justify-center"
                     />
