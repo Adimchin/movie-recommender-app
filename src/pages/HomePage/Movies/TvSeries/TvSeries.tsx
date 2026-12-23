@@ -1,8 +1,9 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import TvSeriesImgs from "./TvSeriesImgs";
+import type { PagedResponse, TvSeries as TvSeriesType } from "../../../../service/tmdb";
 
-function TvSeries({ OnAir_TvSeries }: { OnAir_TvSeries: any }) {
+function TvSeries({ topRatedTvSeries }: { topRatedTvSeries: PagedResponse<TvSeriesType> | null }) {
 
   return (
     <section className="mt-7 p-5 md:pl-13 relative group/slide-arrows group/see-more">
@@ -19,7 +20,7 @@ function TvSeries({ OnAir_TvSeries }: { OnAir_TvSeries: any }) {
       </div>
       
           <TvSeriesImgs
-            OnAir_TvSeries={OnAir_TvSeries}
+            topRatedTvSeries={topRatedTvSeries}
           />
          </section>
   );

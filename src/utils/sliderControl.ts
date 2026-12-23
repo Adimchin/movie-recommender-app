@@ -1,4 +1,4 @@
-export const handleLeftButtonClick = (sliderRef: any) => {
+export const handleLeftButtonClick = (sliderRef: HTMLElement | null) => {
   const el = sliderRef;
 
   const scroll = () => {

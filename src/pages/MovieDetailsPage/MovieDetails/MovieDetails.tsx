@@ -2,7 +2,14 @@ import { Link } from "react-router";
 import { ArrowRight} from "lucide-react";
 import { fetchKeywords } from "../../../service/tmdb";
 import { fetchMovieCrew_CastData } from "../../../service/tmdb";
-import { fetchPopularMovies } from "../../../service/tmdb";
+import {
+  fetchPopularMovies,
+  tmdbImageUrl,
+  type Credits,
+  type KeywordsResponse,
+  type Movie,
+  type MovieDetails as MovieDetailsType,
+} from "../../../service/tmdb";
 import { useEffect, useState } from "react";
 import SideDetails from "./SideDetails";
 import OverView from "./Overview";
@@ -10,13 +17,13 @@ import Casts from "./Casts";
 import MoreMovies from "./MoreMovies";
 
 type MovieDetailsProp = {
-  movie: any;
+  movie: MovieDetailsType | null;
 };
 
 function MovieDetails({ movie }: MovieDetailsProp) {
-  const [keywords, setKeywords] = useState<any>(null);
-  const [crew_castData, setCrew_castData] = useState<any>(null);
-  const [moreMovies, setMoreMovies] = useState<any>([]);
+  const [keywords, setKeywords] = useState<KeywordsResponse | null>(null);
+  const [crew_castData, setCrew_castData] = useState<Credits | null>(null);
+  const [moreMovies, setMoreMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
     if (!movie) return;
@@ -40,7 +47,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
           <div className="flex flex-col sm:items-center">
             <div className="aspect-4/5 sm:w-[70%] md:w-[50%] lg:w-full">
               <img
-                src={`https://image.tmdb.org/t/p/w500//${movie?.poster_path}}.jpg`}
+                src={tmdbImageUrl(movie?.poster_path)}
                 alt="Movie Image"
                 className="h-full w-full object-cover lg:rounded"
               />

@@ -1,5 +1,4 @@
 import { Eye, EyeOff } from "lucide-react";
-import { UserAuth } from "../../../context/AuthContext";
 
 type SignInLargeProp = {
   showPassword: boolean;
@@ -97,7 +96,6 @@ export function SignInLarge({
           <button
             onClick={() => {
               setIsLogin(false);
-              console.log(setIsLogin);
             }}
             className="text-red-500 hover:text-red-400 font-bold transition-colors"
           >

@@ -1,15 +1,16 @@
 import { MoveRight } from "lucide-react";
 import { useToPath } from "../../custom-hooks/navigations";
+import { tmdbImageUrl, type Movie } from "../../service/tmdb";
 /**
  * Strictly presentational component - renders movie grid
  * No conditional rendering, no state, pure UI only
  */
-function SearchMovieGrid({movies}: any) {
+function SearchMovieGrid({ movies }: { movies: Movie[] }) {
   const handleMovieClick = useToPath();
 
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-      {movies.map((movie: any) => (
+      {movies.map((movie) => (
         <div
           key={movie.id}
           className="aspect-2/3 relative group/see-more cursor-pointer transition-transform duration-300 ease-in-out hover:scale-105"
@@ -17,9 +18,8 @@ function SearchMovieGrid({movies}: any) {
         >
           <img
             src={
-              movie.poster_path
-                ? `https://image.tmdb.org/t/p/w500/${movie.poster_path}`
-                : "https://via.placeholder.com/300x450?text=No+Image"
+              tmdbImageUrl(movie.poster_path) ??
+              "https://via.placeholder.com/300x450?text=No+Image"
             }
             alt={movie.title || "Movie"}
             className="w-full h-full aspect-4/3 object-cover rounded-md"

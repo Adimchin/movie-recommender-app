@@ -2,8 +2,15 @@ import { useEffect } from "react";
 import { MoveRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { useKeenSlider } from "keen-slider/react";
 import "keen-slider/keen-slider.min.css";
+import { useNavigate } from "react-router";
+import { tmdbImageUrl, type Movie, type TvSeries } from "../service/tmdb";
 
-function MoviesCarousel({movies}: any){
+type MoviesCarouselProp = {
+  movies?: (Movie | TvSeries)[];
+};
+
+function MoviesCarousel({ movies }: MoviesCarouselProp) {
+  const navigate = useNavigate();
 
     const [sliderRef, slider] = useKeenSlider({
     slides: {
@@ -25,21 +32,18 @@ function MoviesCarousel({movies}: any){
       className="keen-slider overflow-visible" 
       ref={sliderRef}>
         {movies
-          ?.filter((movie: any, index: number) => {
-            if (index > 7) return;
-            return true;
-          })
-          .map((movie: any) => {
+          ?.filter((_movie, index) => index <= 7)
+          .map((movie) => {
             return (
               <div
                 className="keen-slider__slide w-45! h-60! shrink-0! group sm:w-55! sm:h-70! md:w-65! md:h-80!"
                 key={movie.id}
                 onClick={() => {
-                  window.location.href = `/movie-details?movieId=${movie.id}`;
+                  navigate(`/movie-details?movieId=${movie.id}`);
                 }}
               >
                 <img
-                  src={`https://image.tmdb.org/t/p/w500//${movie.poster_path}.jpg`}
+                  src={tmdbImageUrl(movie.poster_path)}
                   alt=""
                   className="rounded  w-full h-full object-cover"
                 />

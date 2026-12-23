@@ -1,12 +1,13 @@
 import { Link } from "react-router";
 import PopularMoviesImgs from "./PopularMoviesImgs";
 import { ArrowRight } from "lucide-react";
+import type { Movie, PagedResponse } from "../../../../service/tmdb";
 
 type PopularMoviesProp = {
-  popular_TvSeries: any;
+  popularMovies: PagedResponse<Movie> | null;
 };
 
-function PopularMovies({ popular_TvSeries }: PopularMoviesProp) {
+function PopularMovies({ popularMovies }: PopularMoviesProp) {
 
   return (
     <section className="mt-17 p-5 md:pl-13 relative group/slide-arrows group/see-more">
@@ -24,7 +25,7 @@ function PopularMovies({ popular_TvSeries }: PopularMoviesProp) {
 
         {/*Popular Movies Imgs*/}
         <PopularMoviesImgs
-          popular_TvSeries={popular_TvSeries}
+          popularMovies={popularMovies}
         />
 
     </section>

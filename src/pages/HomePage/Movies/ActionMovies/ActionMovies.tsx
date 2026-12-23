@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router";
 import ActionMoviesImgs from "./ActionMoviesImg";
+import type { Movie } from "../../../../service/tmdb";
 
 type ActionMoviesProp = {
-  actionMovies: [];
+  actionMovies: Movie[];
 };
 
 function ActionMovies({ actionMovies }: ActionMoviesProp) {

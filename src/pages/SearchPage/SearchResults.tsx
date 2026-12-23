@@ -1,18 +1,23 @@
 import SearchMovieGrid from "./SearchMovieGrid";
 import {useState , useEffect} from "react";
-import {fetchSearchMovies} from "../../service/tmdb";
+import { fetchSearchMovies, type Movie } from "../../service/tmdb";
 
 type SearchResultsProp = {
   searchQuery: string
 }
 
 function SearchResults({searchQuery}: SearchResultsProp) {
-  const [movies , setMovies] = useState<any>([]);
+  const [movies, setMovies] = useState<Movie[]>([]);
 
   useEffect(() => {
     const fetchData = async () => {
-      const movies =await fetchSearchMovies(searchQuery , 1);
-      setMovies(movies.results);
+      try {
+        const movies = await fetchSearchMovies(searchQuery, 1);
+        setMovies(movies.results);
+      } catch (err) {
+        console.error("Failed to search movies", err);
+        setMovies([]);
+      }
     }
     fetchData();
   } , [searchQuery]);

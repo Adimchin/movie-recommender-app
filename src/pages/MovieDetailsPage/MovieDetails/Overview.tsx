@@ -1,4 +1,11 @@
-function OverView({ movie, crew_castData }: any) {
+import type { Credits, MovieDetails } from "../../../service/tmdb";
+
+type OverViewProp = {
+  movie: MovieDetails | null;
+  crew_castData: Credits | null;
+};
+
+function OverView({ movie, crew_castData }: OverViewProp) {
   return (
     <div className="space-y-4">
       <div className="text-white text-2xl font-bold border-l-7 border-blue-900 pl-2">
@@ -13,12 +20,12 @@ function OverView({ movie, crew_castData }: any) {
       <div className="grid grid-cols-2 gap-6 lg:grid-cols-3">
         {/*loop crew*/}
         {crew_castData?.crew
-          .filter((crew: any, index: number) => index <= 8)
-          .map((crew: any) => {
+          .filter((_crew, index) => index <= 8)
+          .map((crew) => {
             return (
               <div
                 className="grow flex flex-col gap-1"
-                key={crypto.randomUUID()}
+                key={`${crew.id}-${crew.job}`}
               >
                 <span className="text-white font-semibold text-lg">
                   {crew.name}

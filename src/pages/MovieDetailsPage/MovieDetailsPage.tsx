@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchMovieDetails } from "../../service/tmdb";
+import { fetchMovieDetails, type MovieDetails as MovieDetailsType } from "../../service/tmdb";
 import Footer from "../../components/Footer";
 import Header from "../../components/Header";
 import HeroSection from "./HeroSection";
@@ -7,7 +7,7 @@ import MovieDetails from "./MovieDetails/MovieDetails";
 import { useSearchParams } from "react-router";
 
 function MovieDetailsPage() {
-  const [movie, setMovie] = useState<any>(null);
+  const [movie, setMovie] = useState<MovieDetailsType | null>(null);
 
   const [searchParam] = useSearchParams();
 
@@ -15,8 +15,12 @@ function MovieDetailsPage() {
 
   useEffect(() => {
     const getMovieData = async () => {
-      const res = await fetchMovieDetails(movieId);
-      setMovie(res);
+      try {
+        const res = await fetchMovieDetails(movieId);
+        setMovie(res);
+      } catch (err) {
+        console.error("Failed to fetch movie details", err);
+      }
     };
 
     getMovieData();

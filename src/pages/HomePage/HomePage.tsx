@@ -5,13 +5,15 @@ import ActionMovies from "./Movies/ActionMovies/ActionMovies";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
-type popular_TvSeriesProp = {
-  popular_TvSeries: any;
-  OnAir_TvSeries: any;
-  actionMovies: [],
-}
+import type { Movie, PagedResponse, TvSeries as TvSeriesType } from "../../service/tmdb";
 
-function HomePage({ popular_TvSeries, OnAir_TvSeries, actionMovies }: popular_TvSeriesProp) {
+type HomePageProp = {
+  popularMovies: PagedResponse<Movie> | null;
+  topRatedTvSeries: PagedResponse<TvSeriesType> | null;
+  actionMovies: Movie[];
+};
+
+function HomePage({ popularMovies, topRatedTvSeries, actionMovies }: HomePageProp) {
   return (
     <div className="bg-gray-950">
       {/*Header*/}
@@ -19,14 +21,14 @@ function HomePage({ popular_TvSeries, OnAir_TvSeries, actionMovies }: popular_Tv
 
       {/*Hero Section*/}
       <HeroSecion
-        popular_TvSeries={popular_TvSeries}
+        popularMovies={popularMovies}
       />
 
       {/*Popular Movies*/}
-      <PopularMovies popular_TvSeries={popular_TvSeries} />
+      <PopularMovies popularMovies={popularMovies} />
 
       {/*Tv series*/}
-      <TvSeries OnAir_TvSeries={OnAir_TvSeries} />
+      <TvSeries topRatedTvSeries={topRatedTvSeries} />
 
       {/*Action Movies*/}
       <ActionMovies actionMovies={actionMovies} />
