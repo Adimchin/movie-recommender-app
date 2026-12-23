@@ -1,14 +1,7 @@
 import { useEffect, useRef, useState} from "react";
 import { Link } from "react-router";
 import {useNavigate} from "react-router";
-import {
-  Search,
-  Bell,
-  User,
-  TextAlignJustify,
-  ChevronDown,
-  X,
-} from "lucide-react";
+import { Search, Bell, TextAlignJustify, X } from "lucide-react";
 
 function Header() {
 
@@ -17,20 +10,17 @@ function Header() {
  const [searchInput, setSearchInput] = useState("");
 
   useEffect(() => {
-    if (headerRef.current) {
-      window.addEventListener("scroll", () => {
-        if (window.scrollY > 0) {
-          headerRef.current?.classList.add("bg-black/30", "backdrop-blur-sm");
-          headerRef.current?.classList.remove("bg-transparent");
-        } else {
-          headerRef.current?.classList.add("bg-transparent");
-          headerRef.current?.classList.remove(
-            "bg-black/30",
-            "backdrop-blur-sm",
-          );
-        }
-      });
-    }
+    const handleScroll = () => {
+      if (window.scrollY > 0) {
+        headerRef.current?.classList.add("bg-black/30", "backdrop-blur-sm");
+        headerRef.current?.classList.remove("bg-transparent");
+      } else {
+        headerRef.current?.classList.add("bg-transparent");
+        headerRef.current?.classList.remove("bg-black/30", "backdrop-blur-sm");
+      }
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navigate = useNavigate();
@@ -77,19 +67,7 @@ function Header() {
         <div className="hover:text-white cursor-pointer">More</div>
       </div>
       <div className="flex gap-5 items-center">
-        {/* Auth Buttons - Login and Sign Up */}
-        <div className="hidden sm:flex gap-3 items-center font-semibold text-[14px]">
-          <Link to={"/signup-login"}>
-            <button className="px-4 py-2 text-gray-300 hover:text-white transition-colors">
-              Login
-            </button>
-          </Link>
-          <Link to={"/signup-login"}>
-            <button className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded transition-colors">
-              Sign Up
-            </button>
-          </Link>
-        </div>
+        {/* Auth buttons hidden for now (see App.tsx) */}
 
         {/* Search Bar */}
         {showSearch && (
@@ -131,13 +109,6 @@ function Header() {
           size={21}
           className="text-white cursor-pointer hover:text-white/70"
         />
-        <div className="flex items-center gap-0.5">
-          <User size={21} className="text-white cursor-pointer" />
-          <ChevronDown
-            size={21}
-            className="text-white hidden sm:block cursor-pointer hover:text-white/70"
-          />
-        </div>
         <TextAlignJustify
           size={21}
           className="text-white cursor-pointer hover:text-white/70 md:hidden"
