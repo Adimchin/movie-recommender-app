@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
+import { CarouselSkeleton } from "../../../../components/Skeletons";
 import { Link } from "react-router";
 import TvSeriesImgs from "./TvSeriesImgs";
 import type { PagedResponse, TvSeries as TvSeriesType } from "../../../../service/tmdb";
 
-function TvSeries({ topRatedTvSeries }: { topRatedTvSeries: PagedResponse<TvSeriesType> | null }) {
+function TvSeries({ topRatedTvSeries, isLoading }: { topRatedTvSeries: PagedResponse<TvSeriesType> | null; isLoading?: boolean }) {
 
   return (
     <section className="mt-7 p-5 md:pl-13 relative group/slide-arrows group/see-more">
@@ -19,9 +20,9 @@ function TvSeries({ topRatedTvSeries }: { topRatedTvSeries: PagedResponse<TvSeri
         </div>
       </div>
       
-          <TvSeriesImgs
+          {isLoading ? <CarouselSkeleton /> : <TvSeriesImgs
             topRatedTvSeries={topRatedTvSeries}
-          />
+          />}
          </section>
   );
 }

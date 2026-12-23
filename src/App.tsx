@@ -25,6 +25,8 @@ function App() {
   const [topRatedTvSeries, setTopRatedTvSeries] =
     useState<PagedResponse<TvSeries> | null>(null);
   const [actionMovies, setActionMovies] = useState<Movie[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -40,6 +42,9 @@ function App() {
         setActionMovies(action.results);
       } catch (err) {
         console.error("Failed to fetch data", err);
+        setLoadError("Could not load movies. Check your connection and refresh.");
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -55,20 +60,22 @@ function App() {
             popularMovies={popularMovies}
             topRatedTvSeries={topRatedTvSeries}
             actionMovies={actionMovies}
+            isLoading={isLoading}
+            loadError={loadError}
           />
         }
       />
       <Route
         path="/popular-movies"
-        element={<PopularMovies popularMovies={popularMovies} />}
+        element={<PopularMovies popularMovies={popularMovies} isLoading={isLoading} />}
       />
       <Route
         path="/tv-series"
-        element={<TvSeriesPage topRatedTvSeries={topRatedTvSeries} />}
+        element={<TvSeriesPage topRatedTvSeries={topRatedTvSeries} isLoading={isLoading} />}
       />
       <Route
         path="/action-movies"
-        element={<ActionMovies actionMovies={actionMovies} />}
+        element={<ActionMovies actionMovies={actionMovies} isLoading={isLoading} />}
       />
       <Route path="/movie-details" element={<MovieDetailsPage />} />
       <Route path="/see-more" element={<SeeMorePage />} />

@@ -1,13 +1,15 @@
 import { Link } from "react-router";
 import PopularMoviesImgs from "./PopularMoviesImgs";
 import { ArrowRight } from "lucide-react";
+import { CarouselSkeleton } from "../../../../components/Skeletons";
 import type { Movie, PagedResponse } from "../../../../service/tmdb";
 
 type PopularMoviesProp = {
   popularMovies: PagedResponse<Movie> | null;
+  isLoading?: boolean;
 };
 
-function PopularMovies({ popularMovies }: PopularMoviesProp) {
+function PopularMovies({ popularMovies, isLoading }: PopularMoviesProp) {
 
   return (
     <section className="mt-17 p-5 md:pl-13 relative group/slide-arrows group/see-more">
@@ -24,9 +26,9 @@ function PopularMovies({ popularMovies }: PopularMoviesProp) {
       </div>
 
         {/*Popular Movies Imgs*/}
-        <PopularMoviesImgs
+        {isLoading ? <CarouselSkeleton /> : <PopularMoviesImgs
           popularMovies={popularMovies}
-        />
+        />}
 
     </section>
   );

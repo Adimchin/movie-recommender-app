@@ -1,13 +1,17 @@
 import { Info, Play } from "lucide-react";
 import { Link } from "react-router";
 import { tmdbImageUrl, type Movie, type PagedResponse } from "../../service/tmdb";
+import { HeroSkeleton } from "../../components/Skeletons";
 
 type HeroSectionProp = {
   popularMovies: PagedResponse<Movie> | null;
+  isLoading: boolean;
 };
 
-function HeroSecion({ popularMovies }: HeroSectionProp) {
+function HeroSecion({ popularMovies, isLoading }: HeroSectionProp) {
   const heroSectionDetails = popularMovies?.results[0];
+
+  if (isLoading) return <HeroSkeleton />;
 
   return (
     heroSectionDetails && (

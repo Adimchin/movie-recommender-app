@@ -11,27 +11,33 @@ type HomePageProp = {
   popularMovies: PagedResponse<Movie> | null;
   topRatedTvSeries: PagedResponse<TvSeriesType> | null;
   actionMovies: Movie[];
+  isLoading: boolean;
+  loadError: string | null;
 };
 
-function HomePage({ popularMovies, topRatedTvSeries, actionMovies }: HomePageProp) {
+function HomePage({ popularMovies, topRatedTvSeries, actionMovies, isLoading, loadError }: HomePageProp) {
   return (
     <div className="bg-gray-950">
       {/*Header*/}
       <Header />
 
       {/*Hero Section*/}
-      <HeroSecion
-        popularMovies={popularMovies}
-      />
+      <HeroSecion popularMovies={popularMovies} isLoading={isLoading} />
+
+      {loadError && !isLoading && (
+        <div className="mx-5 mt-10 rounded border border-red-900 bg-red-950/50 px-5 py-4 text-red-200 md:mx-13">
+          {loadError}
+        </div>
+      )}
 
       {/*Popular Movies*/}
-      <PopularMovies popularMovies={popularMovies} />
+      <PopularMovies popularMovies={popularMovies} isLoading={isLoading} />
 
       {/*Tv series*/}
-      <TvSeries topRatedTvSeries={topRatedTvSeries} />
+      <TvSeries topRatedTvSeries={topRatedTvSeries} isLoading={isLoading} />
 
       {/*Action Movies*/}
-      <ActionMovies actionMovies={actionMovies} />
+      <ActionMovies actionMovies={actionMovies} isLoading={isLoading} />
 
       <Footer />
     </div>
