@@ -1,19 +1,24 @@
 import { Info, Play } from "lucide-react";
 import { Link } from "react-router";
+import { tmdbImageUrl, type Movie, type PagedResponse } from "../../service/tmdb";
+import { HeroSkeleton } from "../../components/Skeletons";
 
 type HeroSectionProp = {
-  popular_TvSeries: any;
+  popularMovies: PagedResponse<Movie> | null;
+  isLoading: boolean;
 };
 
-function HeroSecion({ popular_TvSeries }: HeroSectionProp) {
-  const heroSectionDetails = popular_TvSeries?.results[0];
+function HeroSecion({ popularMovies, isLoading }: HeroSectionProp) {
+  const heroSectionDetails = popularMovies?.results[0];
+
+  if (isLoading) return <HeroSkeleton />;
 
   return (
     heroSectionDetails && (
       <section
         className={`space-y-3 bg-cover h-screen bg-center bg-no-repeat`}
         style={{
-          backgroundImage: `url(https://image.tmdb.org/t/p/original/${heroSectionDetails.backdrop_path})`,
+          backgroundImage: `url(${tmdbImageUrl(heroSectionDetails.backdrop_path, "original")})`,
         }}
       >
         <div className="bg-gray-900/60 p-7 h-full pb-10 pt-18 inset-0 bg-linear-to-t from-slate-950 via-slate-950/60 to-transparent flex flex-col justify-end">

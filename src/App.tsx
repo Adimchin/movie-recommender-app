@@ -1,39 +1,50 @@
 import { useEffect, useState } from "react";
-import { Routes } from "react-router";
-import { Route } from "react-router";
-import { fetchPopularMovies, fetchPopularTvSeries, fetchActionMovies } from "./service/tmdb";
+import { Routes, Route } from "react-router";
+import {
+  fetchPopularMovies,
+  fetchPopularTvSeries,
+  fetchActionMovies,
+  type Movie,
+  type PagedResponse,
+  type TvSeries,
+} from "./service/tmdb";
 import HomePage from "./pages/HomePage/HomePage";
-import PopularMovies from "./pages/HomePage/Movies/Popular movies/PopularMovies"; 
-import TvSeries from "./pages/HomePage/Movies/TvSeries/TvSeries";
+import PopularMovies from "./pages/HomePage/Movies/Popular movies/PopularMovies";
+import TvSeriesPage from "./pages/HomePage/Movies/TvSeries/TvSeries";
 import ActionMovies from "./pages/HomePage/Movies/ActionMovies/ActionMovies";
 import MovieDetailsPage from "./pages/MovieDetailsPage/MovieDetailsPage";
 import SeeMorePage from "./pages/SeeMorePage/SeeMorePage";
 import SearchPage from "./pages/SearchPage/SearchPage";
-import SignUpLoginPage from "./pages/SignUpLoginPage/SignUpLoginPage";
+// Auth is hidden for now: SignUpLoginPage and AuthContext stay in the
+// codebase, but nothing links to or renders them. Re-add the
+// /signup-login route and the header buttons when auth is finished.
 
 function App() {
-  const [popular_TvSeries, setPopular_TvSeries] = useState<any>(null);
-  const [OnAir_TvSeries, setOnairTvSeries] = useState<any>(null);
-  const [actionMovies, setActionMovies] = useState<any>([]);
+  const [popularMovies, setPopularMovies] =
+    useState<PagedResponse<Movie> | null>(null);
+  const [topRatedTvSeries, setTopRatedTvSeries] =
+    useState<PagedResponse<TvSeries> | null>(null);
+  const [actionMovies, setActionMovies] = useState<Movie[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [popular, onAir, action] = await Promise.all([
+        const [popular, topRatedTv, action] = await Promise.all([
           fetchPopularMovies(1),
           fetchPopularTvSeries(),
           fetchActionMovies(),
         ]);
 
-        setPopular_TvSeries(popular);
-        setOnairTvSeries(onAir);
-
-        const actionMoviesFiltered = action.results.filter((movie: any) =>
-          movie.genre_ids.some((genreId: number) => genreId === 18)
-        );
-        setActionMovies(actionMoviesFiltered);
+        setPopularMovies(popular);
+        setTopRatedTvSeries(topRatedTv);
+        setActionMovies(action.results);
       } catch (err) {
-        console.log(err instanceof Error ? 'err' : "Failed to fetch data");
+        console.error("Failed to fetch data", err);
+        setLoadError("Could not load movies. Check your connection and refresh.");
+      } finally {
+        setIsLoading(false);
       }
     };
 
@@ -46,20 +57,29 @@ function App() {
         path="/"
         element={
           <HomePage
-            popular_TvSeries={popular_TvSeries}
-            OnAir_TvSeries={OnAir_TvSeries}
+            popularMovies={popularMovies}
+            topRatedTvSeries={topRatedTvSeries}
             actionMovies={actionMovies}
+            isLoading={isLoading}
+            loadError={loadError}
           />
         }
       />
-      <Route path="/popular-movies" element={<PopularMovies popular_TvSeries={popular_TvSeries} />} />
-      <Route path="/tv-series" element={<TvSeries OnAir_TvSeries={OnAir_TvSeries} />} />
-      <Route path="/action-movies" element={<ActionMovies actionMovies={actionMovies} />} />
+      <Route
+        path="/popular-movies"
+        element={<PopularMovies popularMovies={popularMovies} isLoading={isLoading} />}
+      />
+      <Route
+        path="/tv-series"
+        element={<TvSeriesPage topRatedTvSeries={topRatedTvSeries} isLoading={isLoading} />}
+      />
+      <Route
+        path="/action-movies"
+        element={<ActionMovies actionMovies={actionMovies} isLoading={isLoading} />}
+      />
       <Route path="/movie-details" element={<MovieDetailsPage />} />
       <Route path="/see-more" element={<SeeMorePage />} />
       <Route path="/search" element={<SearchPage />} />
-      <Route path="/signup-login" element={<SignUpLoginPage />} />
-
     </Routes>
   );
 }

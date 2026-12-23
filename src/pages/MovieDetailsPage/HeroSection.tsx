@@ -1,14 +1,15 @@
 import { Star, Play, BookmarkPlus, Share2 } from "lucide-react";
+import { tmdbImageUrl, type MovieDetails } from "../../service/tmdb";
 
 type HeroSectionProp = {
-  movie: any
-}
+  movie: MovieDetails | null;
+};
 
 function HeroSection({movie}: HeroSectionProp) {
   return (
     <div
       style={{
-        backgroundImage: `url(https://image.tmdb.org/t/p/original//${movie?.backdrop_path}.jpg)`,
+        backgroundImage: `url(${tmdbImageUrl(movie?.backdrop_path, "original")})`,
       }}
       className="h-screen bg-no-repeat bg-cover bg-center"
     >
@@ -16,13 +17,7 @@ function HeroSection({movie}: HeroSectionProp) {
         <div className="pl-8 space-y-7 mt-5">
           <div className="flex gap-5 text-sm">
             <button className="text-blue-700 font-semibold bg-blue-900/50 border border-blue-700/60 rounded px-4 py-1">
-              {movie?.genres.map((genre: any , index:number) => {
-                if(index < movie?.genres.length - 1){
-                  return `${genre.name} | `
-                } else{
-                  return genre.name
-                }
-              })}
+              {movie?.genres.map((genre) => genre.name).join(" | ")}
             </button>
             <button className="text-amber-400/80 font-semibold bg-amber-400/20 border border-amber-400/60 rounded px-4 py-1 flex gap-1 items-center">
               <Star size={13} strokeWidth={3} />

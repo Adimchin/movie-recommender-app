@@ -1,22 +1,16 @@
 import MoviesCarousel from "../../../../components/MoviesCarousel";
+import type { Movie, PagedResponse } from "../../../../service/tmdb";
 
-type PopularMoviesImgs = {
-  popular_TvSeries: any;
+type PopularMoviesImgsProp = {
+  popularMovies: PagedResponse<Movie> | null;
 };
 
-function PopularMoviesImgs({
-  popular_TvSeries,
-}: PopularMoviesImgs) {
-  const mainPopular_TvSeries = popular_TvSeries?.results.filter(
-    (popular_TvSeriesItem, index: number) => {
-      if (index === 6) return false;
-      if (index <= 7) return true;
-    },
+function PopularMoviesImgs({ popularMovies }: PopularMoviesImgsProp) {
+  const mainPopularMovies = popularMovies?.results.filter(
+    (_movie, index) => index <= 7 && index !== 6,
   );
 
-  return (
-    <MoviesCarousel movies={mainPopular_TvSeries}/>
-  );
+  return <MoviesCarousel movies={mainPopularMovies} />;
 }
 
 export default PopularMoviesImgs;

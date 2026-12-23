@@ -56,7 +56,7 @@ export function SignUpLarge({
     }
   };
 
-  const handleInputChange = (e: any) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     setSignUpState({
       ...signUpState,

@@ -16,13 +16,13 @@ const categoryObj: Record<string, string[]> = {
 };
 
 function SeeMorePage() {
-  const [filterSelect , setFilterSelect] = useState('');
+  const [filterSelect, setFilterSelect] = useState('popular');
 
   const [searchParams , setSearchParam] = useSearchParams();
 
   const category = searchParams.get("category");
 
-  const handleFilterChange = (e: any) => {
+  const handleFilterChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     setSearchParam({category: e.target.value});
     setFilterSelect(e.target.value);
   }
@@ -42,7 +42,7 @@ function SeeMorePage() {
             </span>
           </div>
           <div className="font-bold text-4xl  text-transparent bg-clip-text bg-linear-to-r from-30% from-rose-500/90 to-70% to-yellow-500 sm:text-5xl">
-            {categoryObj[category!][1]}
+            {categoryObj[category ?? "popular"]?.[1] ?? "Movies"}
           </div>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <span className="text-[16px] text-gray-400 grow w-max">
@@ -76,7 +76,6 @@ function SeeMorePage() {
           {/*Movies*/}
           <div
             className="grid grid-cols-2 gap-3 mt-10 sm:grid-cols-3 lg:grid-cols-5"
-            key={crypto.randomUUID()}
           >
             <SeeMoreMovies category={category} catergoryObj={categoryObj} />
           </div>

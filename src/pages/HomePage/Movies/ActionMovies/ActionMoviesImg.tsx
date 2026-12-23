@@ -1,23 +1,16 @@
-import { MoveRight } from "lucide-react";
 import MoviesCarousel from "../../../../components/MoviesCarousel";
+import type { Movie } from "../../../../service/tmdb";
 
-type ActionMoviesImgs = {
-  actionMovies: [];
+type ActionMoviesImgsProp = {
+  actionMovies: Movie[];
 };
 
-function ActionMoviesImgs({
-  actionMovies,
-}: ActionMoviesImgs) {
-  
-  const mainActionMovies = actionMovies?.filter((actionMovie:any , index: number) => {
-    if(index === 6) return false;
-    if(index <= 7) return true;
-  });
-
-
-  return (
-  <MoviesCarousel movies={mainActionMovies}/>  
+function ActionMoviesImgs({ actionMovies }: ActionMoviesImgsProp) {
+  const mainActionMovies = actionMovies.filter(
+    (_movie, index) => index <= 7 && index !== 6,
   );
+
+  return <MoviesCarousel movies={mainActionMovies} />;
 }
 
 export default ActionMoviesImgs;

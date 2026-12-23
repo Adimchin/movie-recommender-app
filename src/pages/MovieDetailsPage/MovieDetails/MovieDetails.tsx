@@ -2,33 +2,49 @@ import { Link } from "react-router";
 import { ArrowRight} from "lucide-react";
 import { fetchKeywords } from "../../../service/tmdb";
 import { fetchMovieCrew_CastData } from "../../../service/tmdb";
-import { fetchPopularMovies } from "../../../service/tmdb";
+import {
+  fetchPopularMovies,
+  tmdbImageUrl,
+  type Credits,
+  type KeywordsResponse,
+  type Movie,
+  type MovieDetails as MovieDetailsType,
+} from "../../../service/tmdb";
 import { useEffect, useState } from "react";
 import SideDetails from "./SideDetails";
 import OverView from "./Overview";
 import Casts from "./Casts";
 import MoreMovies from "./MoreMovies";
+import { CarouselSkeleton, CastSkeleton } from "../../../components/Skeletons";
 
 type MovieDetailsProp = {
-  movie: any;
+  movie: MovieDetailsType | null;
 };
 
 function MovieDetails({ movie }: MovieDetailsProp) {
-  const [keywords, setKeywords] = useState<any>(null);
-  const [crew_castData, setCrew_castData] = useState<any>(null);
-  const [moreMovies, setMoreMovies] = useState<any>([]);
+  const [keywords, setKeywords] = useState<KeywordsResponse | null>(null);
+  const [crew_castData, setCrew_castData] = useState<Credits | null>(null);
+  const [moreMovies, setMoreMovies] = useState<Movie[]>([]);
+  const [isLoadingExtras, setIsLoadingExtras] = useState(true);
 
   useEffect(() => {
     if (!movie) return;
     const fetchDatas = async () => {
-      const [keywords, crew_castData, moreMovies] = await Promise.all([
+      setIsLoadingExtras(true);
+      try {
+        const [keywords, crew_castData, moreMovies] = await Promise.all([
         fetchKeywords(movie?.id),
         fetchMovieCrew_CastData(movie?.id),
         fetchPopularMovies(2),
       ]);
-      setKeywords(keywords);
-      setCrew_castData(crew_castData);
-      setMoreMovies(moreMovies?.results);
+        setKeywords(keywords);
+        setCrew_castData(crew_castData);
+        setMoreMovies(moreMovies?.results);
+      } catch (err) {
+        console.error("Failed to fetch movie extras", err);
+      } finally {
+        setIsLoadingExtras(false);
+      }
     };
     fetchDatas();
   }, [movie]);
@@ -40,7 +56,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
           <div className="flex flex-col sm:items-center">
             <div className="aspect-4/5 sm:w-[70%] md:w-[50%] lg:w-full">
               <img
-                src={`https://image.tmdb.org/t/p/w500//${movie?.poster_path}}.jpg`}
+                src={tmdbImageUrl(movie?.poster_path)}
                 alt="Movie Image"
                 className="h-full w-full object-cover lg:rounded"
               />
@@ -53,7 +69,14 @@ function MovieDetails({ movie }: MovieDetailsProp) {
           {/*Overview */}
           <OverView movie={movie} crew_castData={crew_castData} />
           {/**Casts */}
-          <Casts crew_castData={crew_castData} />
+          {isLoadingExtras ? (
+            <div className="text-white text-2xl font-bold space-y-6 mt-15">
+              <div className="border-l-7 border-blue-900 pl-2">Casts</div>
+              <CastSkeleton />
+            </div>
+          ) : (
+            <Casts crew_castData={crew_castData} />
+          )}
           <div className="border border-slate-800/20 mt-12"></div>
           <div className="text-white text-2xl font-bold space-y-6 mt-13 mb-10 group/see-more relative">
             <div className="flex items-center">
@@ -66,7 +89,7 @@ function MovieDetails({ movie }: MovieDetailsProp) {
               </div>
             </div>
             {/**More Movies */}
-            <MoreMovies moreMovies={moreMovies}/>
+            {isLoadingExtras ? <CarouselSkeleton /> : <MoreMovies moreMovies={moreMovies} />}
           </div>
         </div>
       </div>

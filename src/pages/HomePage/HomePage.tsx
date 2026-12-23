@@ -5,31 +5,39 @@ import ActionMovies from "./Movies/ActionMovies/ActionMovies";
 import Header from "../../components/Header";
 import Footer from "../../components/Footer";
 
-type popular_TvSeriesProp = {
-  popular_TvSeries: any;
-  OnAir_TvSeries: any;
-  actionMovies: [],
-}
+import type { Movie, PagedResponse, TvSeries as TvSeriesType } from "../../service/tmdb";
 
-function HomePage({ popular_TvSeries, OnAir_TvSeries, actionMovies }: popular_TvSeriesProp) {
+type HomePageProp = {
+  popularMovies: PagedResponse<Movie> | null;
+  topRatedTvSeries: PagedResponse<TvSeriesType> | null;
+  actionMovies: Movie[];
+  isLoading: boolean;
+  loadError: string | null;
+};
+
+function HomePage({ popularMovies, topRatedTvSeries, actionMovies, isLoading, loadError }: HomePageProp) {
   return (
     <div className="bg-gray-950">
       {/*Header*/}
       <Header />
 
       {/*Hero Section*/}
-      <HeroSecion
-        popular_TvSeries={popular_TvSeries}
-      />
+      <HeroSecion popularMovies={popularMovies} isLoading={isLoading} />
+
+      {loadError && !isLoading && (
+        <div className="mx-5 mt-10 rounded border border-red-900 bg-red-950/50 px-5 py-4 text-red-200 md:mx-13">
+          {loadError}
+        </div>
+      )}
 
       {/*Popular Movies*/}
-      <PopularMovies popular_TvSeries={popular_TvSeries} />
+      <PopularMovies popularMovies={popularMovies} isLoading={isLoading} />
 
       {/*Tv series*/}
-      <TvSeries OnAir_TvSeries={OnAir_TvSeries} />
+      <TvSeries topRatedTvSeries={topRatedTvSeries} isLoading={isLoading} />
 
       {/*Action Movies*/}
-      <ActionMovies actionMovies={actionMovies} />
+      <ActionMovies actionMovies={actionMovies} isLoading={isLoading} />
 
       <Footer />
     </div>
