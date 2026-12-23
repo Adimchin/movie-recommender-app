@@ -60,7 +60,7 @@ export function SignInLarge({
     }
   };
 
-  const handleInputChange = (e: any) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     e.preventDefault();
     setSignInState({
       ...signInState,
