@@ -2,6 +2,8 @@
 
 A React movie browsing app powered by the [TMDB API](https://www.themoviedb.org/documentation/api). Browse popular movies, top-rated TV series and action movies, search by title, and open a details page with cast, crew, keywords, budget and revenue.
 
+**Live demo:** https://adimchin-movie-recommender-app.vercel.app/
+
 ![MovieWorld screenshot](public/Screenshot%202026-02-14%20094721.jpg)
 
 ## Features
@@ -67,11 +69,14 @@ src/
 
 ## Deployment
 
-This is a static Vite SPA, so any static host works (Vercel, Netlify, Cloudflare Pages):
+Deployed on **Vercel**: https://adimchin-movie-recommender-app.vercel.app/
 
-1. Build command: `npm run build`, output directory: `dist`
-2. Set `VITE_TMDB_TOKEN` (and the Supabase variables if auth is enabled) in the host's environment settings
-3. Add a SPA fallback/rewrite so deep links work: rewrite all routes to `/index.html` (Vercel and Netlify do this automatically for Vite SPAs in most cases; on Netlify add a `_redirects` file with `/* /index.html 200` if refreshes 404)
+This is a static Vite SPA. To deploy your own copy:
+
+1. Import the repo into Vercel (framework preset: Vite)
+2. Build command: `npm run build`, output directory: `dist`
+3. Set `VITE_TMDB_TOKEN` in the host's environment settings **before** the first deploy — Vite bakes `VITE_` variables into the bundle at build time, so adding one later requires a redeploy
+4. Add a SPA fallback/rewrite so deep links work: rewrite all routes to `/index.html` (Vercel handles this for Vite SPAs; on Netlify add a `_redirects` file with `/* /index.html 200` if refreshes 404)
 
 ## Roadmap
 
