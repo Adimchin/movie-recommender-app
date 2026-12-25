@@ -1,85 +1,41 @@
-# MovieWorld — Movie Recommender App
+# MovieWorld
 
-A React movie browsing app powered by the [TMDB API](https://www.themoviedb.org/documentation/api). Browse popular movies, top-rated TV series and action movies, search by title, and open a details page with cast, crew, keywords, budget and revenue.
+A movie browsing app powered by the [TMDB API](https://www.themoviedb.org/documentation/api). Browse popular movies, TV series and action movies, search by title, and view details with cast, crew, keywords, budget and revenue.
 
-![MovieWorld screenshot](public/Screenshot%202026-02-14%20094721.jpg)
+**Live demo:** https://adimchin-movie-recommender-app.vercel.app/
 
 ## Features
 
-- Home page with a hero spotlight and carousels for Popular Movies, TV Series and Action Movies
-- Category pages ("See More") with a category switcher
-- Search with results grid, loading skeletons, and empty/error states
-- Movie details: overview, tagline, cast, crew, keywords, budget/revenue, and more movies
-- Loading skeletons that mirror the final layout, so pages don't jump while data loads
+- Hero spotlight with carousels for Popular Movies, TV Series and Action Movies
+- Category pages and title search with loading skeletons and empty/error states
+- Movie details page with cast, crew, keywords and financials
 - Fully typed TMDB responses — no `any` in the codebase
-- Supabase auth (sign-up) is built but currently hidden while it is finished; see `src/pages/SignUpLoginPage`
 
 ## Tech stack
 
-- React 19 + TypeScript + Vite
-- React Router 7
-- Tailwind CSS 4
-- Axios for TMDB requests, keen-slider for carousels, lucide-react for icons
-- Supabase Auth (hidden for now)
+React 19, TypeScript, Vite, React Router, Tailwind CSS, Axios, keen-slider, lucide-react. Supabase auth is in the codebase but hidden while it is finished.
 
-## Getting started
+## Run locally
 
 ```bash
 git clone https://github.com/Adimchin/movie-recommender-app.git
 cd movie-recommender-app
 npm install
-cp .env.example .env.local   # then fill in your TMDB token
+cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:5173.
+Environment variables (`.env.local`):
 
-### Environment variables
+- `VITE_TMDB_TOKEN` — required, TMDB API read access token
+- `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` — only needed for auth
 
-| Variable | Required | Description |
-| --- | --- | --- |
-| `VITE_TMDB_TOKEN` | Yes | TMDB API read access token (themoviedb.org → Settings → API) |
-| `VITE_SUPABASE_URL` | Only for auth | Supabase project URL |
-| `VITE_SUPABASE_ANON_KEY` | Only for auth | Supabase publishable/anon key |
-
-Never commit `.env.local`. Note that `VITE_` variables are embedded in the browser bundle, so the TMDB token is visible to visitors — that is expected for a frontend-only TMDB app, but do not put real secrets in `VITE_` variables.
-
-## Scripts
-
-| Command | Description |
-| --- | --- |
-| `npm run dev` | Start the Vite dev server |
-| `npm run build` | Type-check and build for production into `dist/` |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint` | Run ESLint |
-
-## Project structure
-
-```
-src/
-  api/          Axios instance for TMDB
-  service/      TMDB fetch functions + response types (types live here, no types folder)
-  components/   Header, Footer, MoviesCarousel, loading Skeletons
-  context/      Supabase AuthContext (hidden for now)
-  pages/        HomePage, MovieDetailsPage, SearchPage, SeeMorePage, SignUpLoginPage
-  utils/        Currency/language helpers
-```
+`VITE_` variables are baked into the browser bundle at build time, so never put a real secret in one. Production build: `npm run build`.
 
 ## Deployment
 
-This is a static Vite SPA, so any static host works (Vercel, Netlify, Cloudflare Pages):
-
-1. Build command: `npm run build`, output directory: `dist`
-2. Set `VITE_TMDB_TOKEN` (and the Supabase variables if auth is enabled) in the host's environment settings
-3. Add a SPA fallback/rewrite so deep links work: rewrite all routes to `/index.html` (Vercel and Netlify do this automatically for Vite SPAs in most cases; on Netlify add a `_redirects` file with `/* /index.html 200` if refreshes 404)
-
-## Roadmap
-
-- [ ] Real recommendations using TMDB `/movie/{id}/recommendations`
-- [ ] Finish auth: merge duplicated Small/Large forms, wire sign-in/sign-out, show session in header
-- [ ] Pagination / infinite scroll on category and search pages
-- [ ] Watchlist
+Deployed on Vercel as a static Vite SPA (build command `npm run build`, output `dist`, `VITE_TMDB_TOKEN` set in the host's environment before deploying).
 
 ## Author
 
-Built by [Clifford (Adimchin)](https://github.com/Adimchin).
+Built by [Adimchin](https://github.com/Adimchin).
